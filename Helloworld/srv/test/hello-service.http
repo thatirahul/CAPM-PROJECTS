@@ -1,0 +1,5 @@
+@baseUrl = http://localhost:4004/odata/v4
+
+### Call sayHello function
+GET {{baseUrl}}/HelloService/sayHello(name='world')
+Accept: application/json
