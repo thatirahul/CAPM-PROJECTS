@@ -1,0 +1,112 @@
+_schema-version: 3.3.0
+ID: Customerprojectmanagement
+description: A simple CAP project.
+version: 1.0.0
+modules:
+- name: Customerprojectmanagement-srv
+  type: nodejs
+  path: gen/srv
+  requires:
+  - name: Customerprojectmanagement-auth
+  - name: Customerprojectmanagement-destination
+  provides:
+  - name: srv-api
+    properties:
+      srv-url: ${default-url}
+  parameters:
+    buildpack: nodejs_buildpack
+    instances: 1
+  build-parameters:
+    builder: npm-ci
+- name: Customerprojectmanagement-app-deployer
+  type: com.sap.application.content
+  path: gen
+  requires:
+  - name: Customerprojectmanagement-auth
+  - name: srv-api
+  - name: Customerprojectmanagement-html5-repo-host
+    parameters:
+      config:
+        HTML5Runtime_enabled: true
+      content-target: true
+  build-parameters:
+    build-result: app/
+    requires:
+    - artifacts:
+      - project1.zip
+      name: Customerprojectmanagementproject1
+      target-path: app/
+- name: Customerprojectmanagementproject1
+  type: html5
+  path: app/project1
+  build-parameters:
+    build-result: dist
+    builder: custom
+    commands:
+    - npm ci
+    - npm run build
+    supported-platforms: []
+- name: Customerprojectmanagement-router
+  type: approuter.nodejs
+  path: router
+  requires:
+  - name: Customerprojectmanagement-html5-repo-runtime
+  - name: Customerprojectmanagement-uaa
+  - name: Customerprojectmanagement-destination
+    group: destinations
+    properties:
+      forwardAuthToken: false
+      name: ui5
+      url: https://ui5.sap.com
+  - name: Customerprojectmanagement-connectivity
+  parameters:
+    disk-quota: 256M
+    memory: 256M
+resources:
+- name: Customerprojectmanagement-auth
+  type: org.cloudfoundry.managed-service
+  parameters:
+    config:
+      oauth2-configuration:
+        credential-types:
+        - binding-secret
+        - x509
+      tenant-mode: dedicated
+      xsappname: Customerprojectmanagement-${org}-${space}
+    path: ./xs-security.json
+    service: xsuaa
+    service-plan: application
+- name: Customerprojectmanagement-destination
+  type: org.cloudfoundry.managed-service
+  parameters:
+    service: destination
+    service-plan: lite
+- name: Customerprojectmanagement-html5-repo-host
+  type: org.cloudfoundry.managed-service
+  parameters:
+    service: html5-apps-repo
+    service-plan: app-host
+- name: Customerprojectmanagement-uaa
+  type: org.cloudfoundry.managed-service
+  parameters:
+    config:
+      tenant-mode: dedicated
+      xsappname: Customerprojectmanagement-${space-guid}
+    path: ./xs-security.json
+    service: xsuaa
+    service-name: Customerprojectmanagement-xsuaa-service
+    service-plan: application
+- name: Customerprojectmanagement-html5-repo-runtime
+  type: org.cloudfoundry.managed-service
+  parameters:
+    service: html5-apps-repo
+    service-plan: app-runtime
+parameters:
+  deploy_mode: html5-repo
+  enable-parallel-deployments: true
+build-parameters:
+  before-all:
+  - builder: custom
+    commands:
+    - npm ci
+    - npx cds build --production

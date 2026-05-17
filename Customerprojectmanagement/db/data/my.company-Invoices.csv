@@ -1,0 +1,4 @@
+ID,amount,status,issueDate,project_ID
+I1,50000,Issued,2024-05-05,001
+I2,75000,Paid,2024-04-20,002
+I3,60000,Overdue,2024-03-15,003

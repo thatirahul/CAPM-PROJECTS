@@ -1,0 +1,5 @@
+ID,title,description,startDate,endDate,status,customer_ID
+001,Website Revamp,UI redesign project,2024-05-01,2024-06-30,InProgress,C1
+002,Mobile App,New app development,2024-04-15,2024-07-15,Planned,C2
+003,ERP Upgrade,System upgrade project,2024-03-01,2024-05-20,Overdue,C3
+004,Cloud Migration,Move to cloud,2024-06-01,2024-08-30,OnHold,C1

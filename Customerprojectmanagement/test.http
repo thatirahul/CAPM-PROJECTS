@@ -1,0 +1,41 @@
+###
+GET http://localhost:4004/odata/v4/project/Customers
+
+###
+POST http://localhost:4004/odata/v4/project/Customers
+Content-Type: application/json
+
+{
+    "name":"technologie",
+    "email":"techolo@gmail.com"
+}
+
+###
+GET http://localhost:4004/odata/v4/project/getCustomerProjectCount(customer_ID='C2')
+###
+POST http://localhost:4004/odata/v4/project/createProject
+Content-Type: application/json
+
+{
+  "title": "Website Revamp",
+  "description": "New UI development",
+  "startDate": "2026-05-12",
+  "endDate": "2026-06-30",
+  "customer_ID": "550e8400-e29b-41d4-a716-446655440000"
+}
+
+###
+POST http://localhost:4004/odata/v4/project/markTaskDone
+Content-Type: application/json
+
+{
+  "taskID": "T2"
+}
+
+###
+POST http://localhost:4004/odata/v4/project/generateInvoice
+Content-Type: application/json
+
+{
+  "project_ID": "004"
+}
